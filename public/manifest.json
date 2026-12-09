@@ -1,0 +1,77 @@
+{
+  "id": "/",
+  "name": "Acadiana Visuals — Regional Media & Civic Documentation",
+  "short_name": "Acadiana Visuals",
+  "description": "Independent regional media and civic documentation platform covering Acadiana landmarks, cultural destinations, and commercial construction progress.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "portrait-primary",
+  "background_color": "#0F171A",
+  "theme_color": "#0F171A",
+  "categories": ["news", "photo", "education", "navigation"],
+  "lang": "en-US",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Local Landmarks",
+      "short_name": "Landmarks",
+      "description": "Browse documented historic structures, bridges, and regional monuments across Acadiana.",
+      "url": "/landmarks",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Cultural Destinations",
+      "short_name": "Cultural",
+      "description": "Explore Acadiana heritage sites, performance halls, museums, and folklife parks.",
+      "url": "/cultural-destinations",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Commercial Development",
+      "short_name": "Commercial",
+      "description": "Track ongoing commercial construction milestones, corridors, and civic infrastructure.",
+      "url": "/commercial-development",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

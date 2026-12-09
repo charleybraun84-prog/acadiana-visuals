@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="104" fill="#0F171A" />
+  <g transform="translate(0, 0) scale(1)">
+    <!-- Subtle inner border frame -->
+    <rect x="38" y="38" width="436" height="436" rx="72" fill="none" stroke="#1E3036" stroke-width="4" />
+
+    <!-- Viewfinder corner brackets in Cypress Gold -->
+    <path d="M96 156 V108 C96 101.4 101.4 96 108 96 H156" fill="none" stroke="#C88A2B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M356 96 H404 C410.6 96 416 101.4 416 108 V156" fill="none" stroke="#C88A2B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M96 356 V404 C96 410.6 101.4 416 108 416 H156" fill="none" stroke="#C88A2B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M356 416 H404 C410.6 416 416 410.6 416 404 V356" fill="none" stroke="#C88A2B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Marsh Sage bayou horizon contour -->
+    <path d="M116 336 C172 308, 224 354, 280 326 C332 300, 368 322, 396 334" fill="none" stroke="#2E5A4C" stroke-width="16" stroke-linecap="round" />
+
+    <!-- Architectural / Civic A-frame & lens aperture crest -->
+    <path d="M174 304 L256 138 L338 304" fill="none" stroke="#F6F4EF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M206 254 H306" fill="none" stroke="#C88A2B" stroke-width="18" stroke-linecap="round" />
+
+    <!-- Focal aperture dot -->
+    <circle cx="256" cy="204" r="16" fill="#C88A2B" />
+  </g>
+</svg>
