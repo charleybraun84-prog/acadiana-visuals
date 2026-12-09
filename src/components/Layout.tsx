@@ -1,4 +1,3 @@
-import { Compass, HardHat, Landmark, Menu, Theater, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { InstallPromptBanner } from './InstallPromptBanner';
@@ -9,102 +8,80 @@ interface LayoutProps {
 }
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Overview', icon: Compass, end: true },
-  { to: '/landmarks', label: 'Local Landmarks', icon: Landmark, end: false },
-  { to: '/cultural-destinations', label: 'Cultural Destinations', icon: Theater, end: false },
-  {
-    to: '/commercial-development',
-    label: 'Commercial Progress',
-    icon: HardHat,
-    end: false,
-  },
+  { to: '/', label: 'Overview', end: true },
+  { to: '/landmarks', label: 'Landmarks', end: false },
+  { to: '/cultural-destinations', label: 'Cultural', end: false },
+  { to: '/commercial-development', label: 'Commercial', end: false },
 ];
 
 export function Layout({ children }: LayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F6F4EF] text-[#0F171A]">
+    <div className="flex min-h-screen flex-col bg-[#F5F3EF] text-[#1C1B1A]">
       <InstallPromptBanner />
       <OfflineBanner />
 
-      <header className="sticky top-0 z-40 border-b border-[#0F171A]/10 bg-[#F6F4EF]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-40 border-b border-stone-300/80 bg-[#F5F3EF]">
+        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-5 sm:px-6">
           <Link
             to="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-3"
+            className="font-heading text-lg font-bold tracking-tight text-[#1C1B1A] transition hover:text-[#C87332]"
           >
-            <img
-              src="/favicon.svg"
-              alt="Acadiana Visuals emblem"
-              className="h-9 w-9 rounded-xl border border-[#0F171A]/15 shadow-xs"
-            />
-            <div>
-              <span className="font-editorial block text-base font-bold leading-none tracking-tight text-[#0F171A]">
-                Acadiana Visuals
-              </span>
-              <span className="font-mono mt-0.5 block text-[10px] uppercase tracking-[0.14em] text-[#2E5A4C]">
-                Civic Documentation PWA
-              </span>
-            </div>
+            Acadiana Visuals
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-            {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+          <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+            {NAV_ITEMS.map(({ to, label, end }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={end}
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition ${
+                  `text-sm transition ${
                     isActive
-                      ? 'bg-[#0F171A] text-[#F6F4EF] shadow-xs'
-                      : 'text-slate-700 hover:bg-[#0F171A]/5 hover:text-[#0F171A]'
+                      ? 'border-b-2 border-[#C87332] pb-0.5 font-medium text-[#1C1B1A]'
+                      : 'text-[#57534E] decoration-[#C87332] underline-offset-4 hover:text-[#1C1B1A] hover:underline'
                   }`
                 }
               >
-                <Icon className="h-4 w-4 text-[#C88A2B]" />
                 {label}
               </NavLink>
             ))}
           </nav>
 
-          {/* Mobile Drawer Toggle */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
-            className="inline-flex items-center justify-center rounded-xl border border-[#0F171A]/15 bg-white p-2 text-[#0F171A] md:hidden"
+            className="text-sm font-medium text-[#1C1B1A] underline decoration-stone-400 underline-offset-4 md:hidden"
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? 'Close' : 'Menu'}
           </button>
         </div>
 
-        {/* Mobile Navigation Panel */}
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile"
-            className="border-t border-[#0F171A]/10 bg-[#F6F4EF] px-4 py-3 md:hidden"
+            className="border-t border-stone-300/80 bg-[#F5F3EF] px-5 py-4 md:hidden"
           >
-            <div className="flex flex-col gap-1.5">
-              {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+            <div className="flex flex-col gap-3">
+              {NAV_ITEMS.map(({ to, label, end }) => (
                 <NavLink
                   key={to}
                   to={to}
                   end={end}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `inline-flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                    `py-1 text-sm transition ${
                       isActive
-                        ? 'bg-[#0F171A] text-[#F6F4EF]'
-                        : 'bg-white/70 text-[#0F171A] hover:bg-white'
+                        ? 'border-l-2 border-[#C87332] pl-3 font-medium text-[#1C1B1A]'
+                        : 'text-[#57534E] hover:text-[#1C1B1A]'
                     }`
                   }
                 >
-                  <Icon className="h-4 w-4 text-[#C88A2B]" />
                   {label}
                 </NavLink>
               ))}
@@ -115,56 +92,41 @@ export function Layout({ children }: LayoutProps) {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-[#0F171A]/10 bg-[#0F171A] text-slate-300">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <img src="/favicon.svg" alt="" className="h-8 w-8 rounded-lg" />
-              <span className="font-editorial text-lg font-bold text-[#F6F4EF]">
-                Acadiana Visuals
-              </span>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">
-              Regional media and civic documentation chronicling South Louisiana’s built heritage,
-              cultural venues, and commercial infrastructure development.
-            </p>
+      <footer className="border-t border-stone-300 bg-[#EBE8E1] py-16 text-[#1C1B1A] sm:py-20">
+        <div className="mx-auto max-w-2xl px-5 sm:px-6">
+          <p className="font-heading text-lg font-bold tracking-tight text-[#1C1B1A]">
+            Acadiana Visuals
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-[#57534E]">
+            Independent regional media and civic documentation chronicling South Louisiana’s
+            built heritage, cultural venues, and commercial infrastructure development.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-x-7 gap-y-2 text-sm">
+            <Link
+              to="/landmarks"
+              className="text-[#1C1B1A] decoration-[#C87332] underline-offset-4 hover:underline"
+            >
+              Local Landmarks
+            </Link>
+            <Link
+              to="/cultural-destinations"
+              className="text-[#1C1B1A] decoration-[#C87332] underline-offset-4 hover:underline"
+            >
+              Cultural Destinations
+            </Link>
+            <Link
+              to="/commercial-development"
+              className="text-[#1C1B1A] decoration-[#C87332] underline-offset-4 hover:underline"
+            >
+              Commercial Construction &amp; Development
+            </Link>
           </div>
 
-          <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[#C88A2B]">
-              Documentation Categories
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <Link to="/landmarks" className="hover:text-white">
-                  Local Landmarks
-                </Link>
-              </li>
-              <li>
-                <Link to="/cultural-destinations" className="hover:text-white">
-                  Cultural Destinations
-                </Link>
-              </li>
-              <li>
-                <Link to="/commercial-development" className="hover:text-white">
-                  Commercial Construction &amp; Development
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[#C88A2B]">
-              Standalone PWA
-            </h3>
-            <p className="mt-3 text-sm text-slate-400">
-              Installable for offline field viewing with service worker asset caching and
-              structured parish indexing.
-            </p>
-            <p className="font-mono mt-4 text-xs text-slate-500">
-              © {new Date().getFullYear()} Acadiana Visuals · South Louisiana
-            </p>
-          </div>
+          <p className="mt-10 border-t border-stone-300/80 pt-6 text-xs text-[#57534E]">
+            © {new Date().getFullYear()} Acadiana Visuals · South Louisiana Civic Archive ·
+            Installable Offline PWA
+          </p>
         </div>
       </footer>
     </div>
