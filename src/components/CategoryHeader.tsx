@@ -1,3 +1,4 @@
+import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { CategoryMeta } from '../types/archive';
 
@@ -8,27 +9,38 @@ interface CategoryHeaderProps {
 
 export function CategoryHeader({ meta, totalCount }: CategoryHeaderProps) {
   return (
-    <section className="bg-[#EBE8E1] py-16 sm:py-24">
-      <div className="mx-auto max-w-2xl px-5 sm:px-6">
+    <section className="border-b border-[#0F171A]/10 bg-[#0F171A] text-[#F6F4EF]">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="text-sm font-medium text-[#C87332] underline decoration-[#C87332]/50 underline-offset-4 transition hover:decoration-[#C87332]"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C88A2B] transition hover:text-[#e3ac54]"
         >
-          ← Archive Overview
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to Archive Overview
         </Link>
 
-        <p className="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-[#57534E]">
-          {meta.tagline}
-        </p>
-        <h1 className="font-heading mt-3 text-3xl font-bold tracking-tight text-[#1C1B1A] sm:text-5xl">
-          {meta.title}
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-[#57534E] sm:text-lg">
-          {meta.description}
-        </p>
-        <p className="mt-6 text-xs uppercase tracking-[0.12em] text-[#57534E]">
-          {totalCount} documented field records
-        </p>
+        <div className="mt-5 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C88A2B]">
+              {meta.tagline}
+            </p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+              {meta.title}
+            </h1>
+            <p className="mt-3 text-base leading-relaxed text-slate-300">
+              {meta.description}
+            </p>
+          </div>
+
+          <div className="inline-flex shrink-0 items-center gap-4 self-start rounded-2xl border border-white/10 bg-white/5 px-5 py-3.5 md:self-auto">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                Documented Records
+              </p>
+              <p className="text-2xl font-bold text-[#C88A2B]">{totalCount}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

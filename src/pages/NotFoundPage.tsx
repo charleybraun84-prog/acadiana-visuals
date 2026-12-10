@@ -1,39 +1,39 @@
+import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export function NotFoundPage() {
   return (
-    <section className="bg-[#F5F3EF] py-24">
-      <div className="mx-auto max-w-2xl px-5 sm:px-6">
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#57534E]">
-          404 — Archive Record Not Found
-        </p>
-        <h1 className="font-heading mt-3 text-3xl font-bold tracking-tight text-[#1C1B1A] sm:text-4xl">
-          This dossier is not in the regional index
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-[#57534E]">
-          The requested route or entry slug could not be located. Return to the homepage or browse
-          one of the three primary civic channels.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm font-medium">
-          <Link
-            to="/"
-            className="text-[#C87332] underline decoration-[#C87332]/50 underline-offset-4 transition hover:decoration-[#C87332]"
-          >
-            ← Return Home
-          </Link>
-          <Link
-            to="/landmarks"
-            className="text-[#1C1B1A] decoration-[#C87332] underline-offset-4 transition hover:underline"
-          >
-            Local Landmarks
-          </Link>
-          <Link
-            to="/commercial-development"
-            className="text-[#1C1B1A] decoration-[#C87332] underline-offset-4 transition hover:underline"
-          >
-            Commercial Progress
-          </Link>
-        </div>
+    <section className="mx-auto flex max-w-2xl flex-col items-center px-4 py-24 text-center sm:px-6">
+      <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#C88A2B]">
+        404 — Archive Record Not Found
+      </p>
+      <h1 className="mt-3 text-4xl font-bold text-[#0F171A]">
+        This dossier is not in the regional index
+      </h1>
+      <p className="mt-3 text-base text-slate-600">
+        The requested route or entry slug could not be located. Return to the homepage or browse
+        one of the three primary civic channels.
+      </p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#0F171A] px-5 py-2.5 text-sm font-semibold text-[#F6F4EF]"
+        >
+          <ArrowLeft className="h-4 w-4 text-[#C88A2B]" />
+          Return Home
+        </Link>
+        <Link
+          to="/landmarks"
+          className="rounded-xl border border-[#0F171A]/15 bg-white px-4 py-2.5 text-sm font-semibold text-[#0F171A]"
+        >
+          Local Landmarks
+        </Link>
+        <Link
+          to="/commercial-development"
+          className="rounded-xl border border-[#0F171A]/15 bg-white px-4 py-2.5 text-sm font-semibold text-[#0F171A]"
+        >
+          Commercial Progress
+        </Link>
       </div>
     </section>
   );

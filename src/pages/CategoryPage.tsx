@@ -1,3 +1,4 @@
+import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { CategoryHeader } from '../components/CategoryHeader';
 import { EntryCard } from '../components/EntryCard';
@@ -54,49 +55,54 @@ export function CategoryPage({ categoryId }: CategoryPageProps) {
     <div>
       <CategoryHeader meta={meta} totalCount={entries.length} />
 
-      <section className="bg-[#F5F3EF] py-14 sm:py-20">
-        {/* Editorial Filter Controls */}
-        <div className="mx-auto max-w-2xl px-5 sm:px-6">
-          <label className="block">
-            <span className="sr-only">Search {meta.title}</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={`Filter ${meta.title.toLowerCase()} by name, city, or tag...`}
-              className="w-full border-b border-stone-400 bg-transparent py-2.5 text-sm text-[#1C1B1A] placeholder:text-[#57534E]/75 focus:border-[#C87332] focus:outline-none"
-            />
-          </label>
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        {/* Filter Controls */}
+        <div className="flex flex-col gap-4 rounded-2xl border border-[#0F171A]/10 bg-white p-4 shadow-xs sm:p-5">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <label className="relative flex-1">
+              <span className="sr-only">Search {meta.title}</span>
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={`Filter ${meta.title.toLowerCase()} by name, city, or tag...`}
+                className="w-full rounded-xl border border-slate-200 bg-[#F6F4EF]/60 py-2.5 pl-10 pr-4 text-sm text-[#0F171A] placeholder:text-slate-400 focus:border-[#C88A2B] focus:bg-white focus:outline-none"
+              />
+            </label>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            {parishes.map((parish) => (
-              <button
-                key={parish}
-                type="button"
-                onClick={() => setSelectedParish(parish)}
-                className={`transition ${
-                  selectedParish === parish
-                    ? 'border-b-2 border-[#C87332] pb-0.5 font-medium text-[#1C1B1A]'
-                    : 'text-[#57534E] hover:text-[#1C1B1A]'
-                }`}
-              >
-                {parish}
-              </button>
-            ))}
+            <div className="flex flex-wrap items-center gap-2">
+              {parishes.map((parish) => (
+                <button
+                  key={parish}
+                  type="button"
+                  onClick={() => setSelectedParish(parish)}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                    selectedParish === parish
+                      ? 'bg-[#0F171A] text-[#F6F4EF]'
+                      : 'bg-[#F6F4EF] text-slate-700 hover:bg-slate-200/80'
+                  }`}
+                >
+                  {parish}
+                </button>
+              ))}
+            </div>
           </div>
 
           {categoryId === 'commercial-development' && (
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-stone-300/70 pt-4 text-xs">
-              <span className="uppercase tracking-[0.12em] text-[#57534E]">Build Phase:</span>
+            <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+              <span className="font-mono mr-1 text-[11px] uppercase tracking-wider text-slate-500">
+                Build Phase:
+              </span>
               {PHASES.map((phase) => (
                 <button
                   key={phase}
                   type="button"
                   onClick={() => setSelectedPhase(phase)}
-                  className={`transition ${
+                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                     selectedPhase === phase
-                      ? 'border-b-2 border-[#C87332] pb-0.5 font-medium text-[#1C1B1A]'
-                      : 'text-[#57534E] hover:text-[#1C1B1A]'
+                      ? 'bg-[#C88A2B] text-[#0F171A]'
+                      : 'bg-[#F6F4EF] text-slate-600 hover:bg-slate-200/80'
                   }`}
                 >
                   {phase}
@@ -106,20 +112,20 @@ export function CategoryPage({ categoryId }: CategoryPageProps) {
           )}
         </div>
 
-        {/* Single-Column Scrollytelling Entries */}
+        {/* Entries Grid */}
         {filteredEntries.length > 0 ? (
-          <div className="mt-16 space-y-20 sm:space-y-24">
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredEntries.map((entry) => (
               <EntryCard key={entry.id} entry={entry} />
             ))}
           </div>
         ) : (
-          <div className="mx-auto max-w-2xl px-5 py-16 sm:px-6">
-            <p className="font-heading text-xl font-bold text-[#1C1B1A]">
+          <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-white/70 p-12 text-center">
+            <p className="text-base font-semibold text-[#0F171A]">
               No matching documentation records
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
-              Try clearing your search query or switching parish and phase filters.
+            <p className="mt-1 text-sm text-slate-600">
+              Try clearing your search query or switching parish/phase filters.
             </p>
             <button
               type="button"
@@ -128,7 +134,7 @@ export function CategoryPage({ categoryId }: CategoryPageProps) {
                 setSelectedParish('All');
                 setSelectedPhase('All');
               }}
-              className="mt-5 text-sm font-medium text-[#C87332] underline decoration-[#C87332]/60 underline-offset-4 transition hover:decoration-[#C87332]"
+              className="mt-4 rounded-xl bg-[#0F171A] px-4 py-2 text-xs font-semibold text-[#F6F4EF]"
             >
               Reset Filters
             </button>
