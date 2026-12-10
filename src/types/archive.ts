@@ -57,6 +57,8 @@ export interface ArchiveEntry {
   tags: string[];
   featured?: boolean;
   motif: CoverMotif;
+  heroImage?: string;
+  heroImageAlt?: string;
   yearEstablished?: string;
   // Commercial construction & development progress fields
   corridor?: string;

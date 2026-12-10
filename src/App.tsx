@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { CommercialPage } from './pages/CommercialPage';
 import { CulturalPage } from './pages/CulturalPage';
@@ -28,6 +28,10 @@ export function App() {
           <Route path="/landmarks" element={<LandmarksPage />} />
           <Route path="/cultural-destinations" element={<CulturalPage />} />
           <Route path="/commercial-development" element={<CommercialPage />} />
+          <Route
+            path="/lake-martin"
+            element={<Navigate to="/cultural-destinations/lake-martin" replace />}
+          />
           <Route path="/:category/:slug" element={<EntryDetailPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

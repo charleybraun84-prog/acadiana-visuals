@@ -21,13 +21,22 @@ export function EntryCard({ entry }: EntryCardProps) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#0B1320]/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-[#0052CC]/50 hover:shadow-md">
-      <Link to={detailPath} className="relative block aspect-[16/9] overflow-hidden">
-        <VisualCover
-          motif={entry.motif}
-          category={entry.category}
-          title={entry.title}
-          className="h-full w-full transition duration-300 group-hover:scale-[1.03]"
-        />
+      <Link to={detailPath} className="relative block aspect-[16/9] overflow-hidden bg-[#0B1320]">
+        {entry.heroImage ? (
+          <img
+            src={entry.heroImage}
+            alt={entry.heroImageAlt ?? entry.title}
+            loading="lazy"
+            className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <VisualCover
+            motif={entry.motif}
+            category={entry.category}
+            title={entry.title}
+            className="h-full w-full transition duration-300 group-hover:scale-[1.03]"
+          />
+        )}
         <div className="absolute left-3 top-3 flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-[#0B1320]/90 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-sm">
             {category.shortTitle}

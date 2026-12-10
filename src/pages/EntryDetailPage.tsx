@@ -91,12 +91,20 @@ export function EntryDetailPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <VisualCover
-                motif={entry.motif}
-                category={entry.category}
-                title={entry.title}
-                className="aspect-[16/10] w-full rounded-2xl border border-white/15 shadow-2xl"
-              />
+              {entry.heroImage ? (
+                <img
+                  src={entry.heroImage}
+                  alt={entry.heroImageAlt ?? entry.title}
+                  className="aspect-[16/10] w-full rounded-2xl border border-white/15 object-cover shadow-2xl"
+                />
+              ) : (
+                <VisualCover
+                  motif={entry.motif}
+                  category={entry.category}
+                  title={entry.title}
+                  className="aspect-[16/10] w-full rounded-2xl border border-white/15 shadow-2xl"
+                />
+              )}
             </div>
           </div>
         </div>
