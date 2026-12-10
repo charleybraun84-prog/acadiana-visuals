@@ -28,6 +28,17 @@ export function EntryDetailPage() {
 
   return (
     <div>
+      {/* Full-Width Hero Image */}
+      {entry.heroImage && (
+        <div className="w-full bg-[#0B1320]">
+          <img
+            src={entry.heroImage}
+            alt={entry.heroImageAlt ?? entry.title}
+            className="h-[52vh] min-h-[320px] max-h-[640px] w-full object-cover"
+          />
+        </div>
+      )}
+
       <section className="bg-[#0B1320] text-white">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
           <Link
@@ -38,8 +49,12 @@ export function EntryDetailPage() {
             Back to {categoryMeta.title}
           </Link>
 
-          <div className="mt-6 grid items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+          <div
+            className={`mt-6 ${
+              entry.heroImage ? 'max-w-4xl' : 'grid items-center gap-8 lg:grid-cols-12'
+            }`}
+          >
+            <div className={entry.heroImage ? '' : 'lg:col-span-7'}>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-[#0052CC]/30 px-3 py-1 text-xs font-semibold text-[#93C5FD]">
                   {categoryMeta.title}
@@ -90,22 +105,16 @@ export function EntryDetailPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              {entry.heroImage ? (
-                <img
-                  src={entry.heroImage}
-                  alt={entry.heroImageAlt ?? entry.title}
-                  className="aspect-[16/10] w-full rounded-2xl border border-white/15 object-cover shadow-2xl"
-                />
-              ) : (
+            {!entry.heroImage && (
+              <div className="lg:col-span-5">
                 <VisualCover
                   motif={entry.motif}
                   category={entry.category}
                   title={entry.title}
                   className="aspect-[16/10] w-full rounded-2xl border border-white/15 shadow-2xl"
                 />
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
