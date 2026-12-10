@@ -1,203 +1,211 @@
-import { ArrowRight, HardHat, Landmark, MapPinned, Theater } from 'lucide-react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { EntryCard } from '../components/EntryCard';
 import { HeroSection } from '../components/HeroSection';
+import { ResponsiveR2Image } from '../components/ResponsiveR2Image';
 import { ARCHIVE_ENTRIES, CATEGORIES, getEntriesByCategory } from '../data/catalog';
-import type { CategoryId } from '../types/archive';
 
-const CATEGORY_ICONS: Record<CategoryId, typeof Landmark> = {
-  landmarks: Landmark,
-  'cultural-destinations': Theater,
-  'commercial-development': HardHat,
+const CATEGORY_CTA: Record<string, string> = {
+  landmarks: 'See local landmarks',
+  'cultural-destinations': 'See cultural destinations',
+  'commercial-development': 'See commercial builds',
 };
 
 export function HomePage() {
   const featuredEntries = ARCHIVE_ENTRIES.filter((entry) => entry.featured);
-  const commercialEntries = getEntriesByCategory('commercial-development').slice(0, 3);
+  const commercialEntries = getEntriesByCategory('commercial-development').slice(0, 5);
 
   return (
     <div>
       <HeroSection />
 
-      {/* Structured 3-Pillar Category Routing Showcase */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0052CC]">
-              Structured Archive Channels
-            </p>
-            <h2 className="mt-1.5 text-3xl font-bold tracking-tight text-[#0B1320]">
-              Explore by Civic Category
-            </h2>
-          </div>
-          <p className="max-w-md text-sm text-[#475569]">
-            Every dossier is indexed by parish, coordinates, documentation date, and build phase
-            where applicable.
-          </p>
-        </div>
+      {/* Editorial Category Directory (Structured List instead of Card Grid) */}
+      <section className="border-b border-slate-200 bg-[#F1F5F9]">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h2 className="text-2xl font-bold tracking-tight text-[#0B1320] sm:text-3xl">
+                Browse by section
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                Every location and build is organized by parish, coordinates, and update date.
+              </p>
+            </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {CATEGORIES.map((category) => {
-            const Icon = CATEGORY_ICONS[category.id];
-            const count = getEntriesByCategory(category.id).length;
+            <div className="divide-y divide-slate-300/80 border-t border-slate-300/80 lg:col-span-8 lg:border-t-0">
+              {CATEGORIES.map((category) => {
+                const count = getEntriesByCategory(category.id).length;
 
-            return (
-              <Link
-                key={category.id}
-                to={category.route}
-                className="group flex flex-col justify-between rounded-2xl border border-[#0B1320]/10 bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-[#0052CC] hover:shadow-md"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B1320] ${
-                        category.id === 'commercial-development'
-                          ? 'text-[#F59E0B]'
-                          : 'text-[#60A5FA]'
-                      }`}
+                return (
+                  <div
+                    key={category.id}
+                    className="flex flex-col justify-between gap-4 py-6 first:pt-0 sm:flex-row sm:items-start"
+                  >
+                    <div className="max-w-lg">
+                      <div className="flex items-baseline gap-3">
+                        <h3 className="text-lg font-bold text-[#0B1320]">
+                          <Link to={category.route} className="hover:text-[#0052CC]">
+                            {category.title}
+                          </Link>
+                        </h3>
+                        <span className="font-mono text-xs text-[#475569]">
+                          {count} {count === 1 ? 'story' : 'stories'}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                        {category.description}
+                      </p>
+                    </div>
+
+                    <Link
+                      to={category.route}
+                      className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#0052CC] hover:underline"
                     >
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="font-mono rounded-full bg-[#F1F5F9] px-3 py-1 text-xs font-semibold text-[#0B1320]">
-                      {count} Records
-                    </span>
+                      {CATEGORY_CTA[category.id] ?? 'Open section'}
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
                   </div>
-
-                  <h3 className="mt-5 text-xl font-bold text-[#0B1320] group-hover:text-[#0052CC]">
-                    {category.title}
-                  </h3>
-                  <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-[#0052CC]">
-                    {category.tagline}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#475569]">
-                    {category.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1320] group-hover:text-[#0052CC]">
-                  Open Channel
-                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-                </div>
-              </Link>
-            );
-          })}
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Featured Regional Dossiers */}
-      <section className="border-y border-[#0B1320]/10 bg-[#F1F5F9]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0052CC]">
-                Featured Field Dispatches
-              </p>
-              <h2 className="mt-1.5 text-3xl font-bold tracking-tight text-[#0B1320]">
-                Highlighted Regional Documentation
-              </h2>
-            </div>
+      {/* Featured Stories (Full-Width Editorial Block) */}
+      <section className="border-b border-slate-200 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <h2 className="text-2xl font-bold tracking-tight text-[#0B1320] sm:text-3xl">
+              Featured stories
+            </h2>
             <Link
-              to="/landmarks"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052CC] hover:text-[#0043A8]"
+              to="/cultural-destinations"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052CC] hover:underline"
             >
-              View All Landmarks
+              See all cultural destinations
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {featuredEntries.length > 0 ? (
-              featuredEntries.map((entry) => <EntryCard key={entry.id} entry={entry} />)
-            ) : (
-              <div className="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-                <p className="text-base font-semibold text-[#0B1320]">
-                  No featured dispatches published yet
-                </p>
-                <p className="mt-1 text-sm text-[#475569]">
-                  Verified field records will appear here once added to the archive catalog.
-                </p>
-              </div>
-            )}
-          </div>
+          {featuredEntries.length > 0 ? (
+            <div className="mt-8 divide-y divide-slate-200">
+              {featuredEntries.map((entry) => (
+                <article
+                  key={entry.id}
+                  className="grid items-start gap-8 py-8 first:pt-0 lg:grid-cols-12"
+                >
+                  {entry.heroImage && (
+                    <Link
+                      to={`/${entry.category}/${entry.slug}`}
+                      className="block overflow-hidden rounded-lg border border-slate-200 bg-[#F1F5F9] lg:col-span-5"
+                    >
+                      <ResponsiveR2Image
+                        src={entry.heroImage}
+                        alt={entry.heroImageAlt ?? entry.title}
+                        sizes="(max-width: 1024px) 100vw, 42vw"
+                        widths={[640]}
+                        defaultWidth={640}
+                        loading="lazy"
+                        className="h-auto w-full object-cover"
+                      />
+                    </Link>
+                  )}
+                  <div className={entry.heroImage ? 'lg:col-span-7' : 'lg:col-span-12'}>
+                    <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569]">
+                      <MapPin className="h-3.5 w-3.5 text-[#0052CC]" />
+                      {entry.municipality}, {entry.parish}
+                      <span className="font-mono text-slate-400">({entry.documentedDate})</span>
+                    </p>
+                    <h3 className="mt-2 text-2xl font-bold text-[#0B1320]">
+                      <Link
+                        to={`/${entry.category}/${entry.slug}`}
+                        className="hover:text-[#0052CC]"
+                      >
+                        {entry.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-[#475569]">
+                      {entry.summary}
+                    </p>
+                    <div className="mt-5">
+                      <Link
+                        to={`/${entry.category}/${entry.slug}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052CC] hover:underline"
+                      >
+                        Read {entry.title}
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-6 text-sm text-[#475569]">
+              No featured stories are published yet. New local features will appear here as they
+              are added.
+            </p>
+          )}
         </div>
       </section>
 
-      {/* Active Commercial Development Tracker */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#D97706]">
-              Corridor Infrastructure Watch
-            </p>
-            <h2 className="mt-1.5 text-3xl font-bold tracking-tight text-[#0B1320]">
-              Commercial Construction &amp; Development
-            </h2>
+      {/* Commercial Construction Log (Structured Table) */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight text-[#0B1320] sm:text-3xl">
+                Commercial construction log
+              </h2>
+              <p className="mt-1.5 text-sm text-[#475569]">
+                Active ground and aerial progress updates across Acadiana corridors.
+              </p>
+            </div>
+            <Link
+              to="/commercial-development"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052CC] hover:underline"
+            >
+              View commercial tracker
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <Link
-            to="/commercial-development"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052CC] hover:text-[#0043A8]"
-          >
-            All {getEntriesByCategory('commercial-development').length} Tracked Sites
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-3">
           {commercialEntries.length > 0 ? (
-            commercialEntries.map((project) => (
-              <Link
-                key={project.id}
-                to={`/${project.category}/${project.slug}`}
-                className="flex flex-col justify-between rounded-2xl border border-[#0B1320]/10 bg-white p-6 shadow-xs transition hover:border-[#0052CC]"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1 font-mono text-[#475569]">
-                      <MapPinned className="h-3.5 w-3.5 text-[#D97706]" />
-                      {project.corridor}
-                    </span>
-                    <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 font-semibold text-[#0B1320]">
-                      {project.phase}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-3 text-lg font-bold text-[#0B1320]">{project.title}</h3>
-                  <p className="mt-1.5 text-sm text-[#475569]">{project.subtitle}</p>
-                </div>
-
-                <div className="mt-5">
-                  <div className="mb-1.5 flex items-center justify-between text-xs font-semibold">
-                    <span className="text-[#475569]">Completion Progress</span>
-                    <span
-                      className={`font-mono ${
-                        project.progressPercent === 100 ? 'text-[#0052CC]' : 'text-[#D97706]'
-                      }`}
-                    >
-                      {project.progressPercent}%
-                    </span>
-                  </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#0B1320]/10">
-                    <div
-                      className={`h-full rounded-full ${
-                        project.progressPercent === 100 ? 'bg-[#0052CC]' : 'bg-[#D97706]'
-                      }`}
-                      style={{ width: `${project.progressPercent ?? 0}%` }}
-                    />
-                  </div>
-                  <p className="mt-2 font-mono text-[11px] text-[#475569]">
-                    Est. Delivery: {project.estimatedCompletion}
-                  </p>
-                </div>
-              </Link>
-            ))
+            <div className="mt-8 overflow-x-auto border-t border-slate-200">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-slate-200 text-xs uppercase tracking-wider text-[#475569]">
+                  <tr>
+                    <th className="py-3 pr-4 font-semibold">Project</th>
+                    <th className="py-3 pr-4 font-semibold">Corridor</th>
+                    <th className="py-3 pr-4 font-semibold">Phase</th>
+                    <th className="py-3 font-semibold text-right">Progress</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {commercialEntries.map((project) => (
+                    <tr key={project.id} className="hover:bg-[#F1F5F9]">
+                      <td className="py-4 pr-4 font-semibold text-[#0B1320]">
+                        <Link
+                          to={`/${project.category}/${project.slug}`}
+                          className="hover:text-[#0052CC]"
+                        >
+                          {project.title}
+                        </Link>
+                      </td>
+                      <td className="py-4 pr-4 text-[#475569]">{project.corridor}</td>
+                      <td className="py-4 pr-4 text-[#475569]">{project.phase}</td>
+                      <td className="py-4 text-right font-mono font-semibold text-[#D97706]">
+                        {project.progressPercent ?? 0}%
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           ) : (
-            <div className="col-span-full rounded-2xl border border-dashed border-slate-300 bg-[#F1F5F9] p-10 text-center">
-              <p className="text-base font-semibold text-[#0B1320]">
-                No commercial development projects logged yet
-              </p>
-              <p className="mt-1 text-sm text-[#475569]">
-                Verified construction progress trackers will appear here once added.
-              </p>
+            <div className="mt-6 border-t border-slate-200 pt-6 text-sm text-[#475569]">
+              No commercial builds are logged yet. Verified corridor updates will be listed in this
+              table once added.
             </div>
           )}
         </div>

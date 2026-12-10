@@ -55,71 +55,69 @@ export function CategoryPage({ categoryId }: CategoryPageProps) {
     <div>
       <CategoryHeader meta={meta} totalCount={entries.length} />
 
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        {/* Filter Controls */}
-        <div className="flex flex-col gap-4 rounded-2xl border border-[#0B1320]/10 bg-[#F1F5F9] p-4 shadow-xs sm:p-5">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <label className="relative flex-1">
-              <span className="sr-only">Search {meta.title}</span>
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#475569]" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={`Filter ${meta.title.toLowerCase()} by name, city, or tag...`}
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-[#0B1320] placeholder:text-slate-400 focus:border-[#0052CC] focus:outline-none"
-              />
-            </label>
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        {entries.length > 0 && (
+          <div className="flex flex-col gap-4 border-b border-slate-200 pb-6">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <label className="relative max-w-md flex-1">
+                <span className="sr-only">Search {meta.title}</span>
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#475569]" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={`Search ${meta.title.toLowerCase()} by name or parish...`}
+                  className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-4 text-sm text-[#0B1320] placeholder:text-slate-400 focus:border-[#0052CC] focus:outline-none"
+                />
+              </label>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {parishes.map((parish) => (
-                <button
-                  key={parish}
-                  type="button"
-                  onClick={() => setSelectedParish(parish)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-                    selectedParish === parish
-                      ? 'bg-[#0052CC] text-white'
-                      : 'bg-white text-[#475569] hover:text-[#0B1320]'
-                  }`}
-                >
-                  {parish}
-                </button>
-              ))}
+              <div className="flex flex-wrap items-center gap-2">
+                {parishes.map((parish) => (
+                  <button
+                    key={parish}
+                    type="button"
+                    onClick={() => setSelectedParish(parish)}
+                    className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+                      selectedParish === parish
+                        ? 'bg-[#0052CC] text-white'
+                        : 'bg-[#F1F5F9] text-[#475569] hover:text-[#0B1320]'
+                    }`}
+                  >
+                    {parish}
+                  </button>
+                ))}
+              </div>
             </div>
+
+            {categoryId === 'commercial-development' && (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <span className="mr-1 text-xs font-medium text-[#475569]">Build phase:</span>
+                {PHASES.map((phase) => (
+                  <button
+                    key={phase}
+                    type="button"
+                    onClick={() => setSelectedPhase(phase)}
+                    className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+                      selectedPhase === phase
+                        ? 'bg-[#D97706] text-white'
+                        : 'bg-[#F1F5F9] text-[#475569] hover:text-[#0B1320]'
+                    }`}
+                  >
+                    {phase}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
+        )}
 
-          {categoryId === 'commercial-development' && (
-            <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3">
-              <span className="font-mono mr-1 text-[11px] uppercase tracking-wider text-[#475569]">
-                Build Phase:
-              </span>
-              {PHASES.map((phase) => (
-                <button
-                  key={phase}
-                  type="button"
-                  onClick={() => setSelectedPhase(phase)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                    selectedPhase === phase
-                      ? 'bg-[#D97706] text-white'
-                      : 'bg-white text-[#475569] hover:text-[#0B1320]'
-                  }`}
-                >
-                  {phase}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Entries Grid */}
         {entries.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-[#F1F5F9] p-12 text-center">
+          <div className="max-w-xl py-8">
             <p className="text-base font-semibold text-[#0B1320]">
-              No documented records in {meta.title} yet
+              No stories published in {meta.title} yet.
             </p>
-            <p className="mt-1 text-sm text-[#475569]">
-              Verified entries will appear here once added to the archive catalog.
+            <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+              Verified photos and local details will appear here as they are added.
             </p>
           </div>
         ) : filteredEntries.length > 0 ? (
@@ -129,12 +127,12 @@ export function CategoryPage({ categoryId }: CategoryPageProps) {
             ))}
           </div>
         ) : (
-          <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-[#F1F5F9] p-12 text-center">
+          <div className="max-w-xl py-10">
             <p className="text-base font-semibold text-[#0B1320]">
-              No matching documentation records
+              No matching stories found.
             </p>
             <p className="mt-1 text-sm text-[#475569]">
-              Try clearing your search query or switching parish/phase filters.
+              Clear your search or switch parish filters to see all available entries.
             </p>
             <button
               type="button"
@@ -143,9 +141,9 @@ export function CategoryPage({ categoryId }: CategoryPageProps) {
                 setSelectedParish('All');
                 setSelectedPhase('All');
               }}
-              className="mt-4 rounded-xl bg-[#0052CC] px-4 py-2 text-xs font-semibold text-white"
+              className="mt-4 rounded-lg bg-[#0052CC] px-4 py-2 text-xs font-semibold text-white"
             >
-              Reset Filters
+              Clear filters
             </button>
           </div>
         )}
