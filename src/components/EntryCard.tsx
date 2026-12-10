@@ -117,7 +117,7 @@ export function EntryCard({ entry }: EntryCardProps) {
             to={detailPath}
             className="inline-flex items-center gap-1 font-semibold text-[#0B1320] transition group-hover:text-[#0052CC]"
           >
-            Dossier
+            View Story
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>

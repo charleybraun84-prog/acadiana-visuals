@@ -6,9 +6,9 @@ export const CATEGORIES: CategoryMeta[] = [
     title: 'Local Landmarks',
     shortTitle: 'Landmarks',
     route: '/landmarks',
-    tagline: 'Civic Architecture, Bridges & Historic Monuments',
+    tagline: 'Iconic Places Around Acadiana',
     description:
-      'Visual and architectural records documenting local landmarks and civic structures across Acadiana.',
+      'A closer look at the historic buildings, bridges, and recognizable spots that give Lafayette and the surrounding Acadiana area its character.',
     accentHex: '#0052CC',
   },
   {
@@ -16,9 +16,9 @@ export const CATEGORIES: CategoryMeta[] = [
     title: 'Cultural Destinations',
     shortTitle: 'Cultural',
     route: '/cultural-destinations',
-    tagline: 'Heritage Sites, Arts Venues & Community Spaces',
+    tagline: 'Nature, Heritage & Local Gathering Spots',
     description:
-      'Documentation of regional cultural destinations, heritage venues, and public gathering spaces.',
+      'Visual stories from the swamps, parks, music venues, and community spaces that capture the soul of South Louisiana.',
     accentHex: '#0052CC',
   },
   {
@@ -26,9 +26,9 @@ export const CATEGORIES: CategoryMeta[] = [
     title: 'Commercial Construction & Development',
     shortTitle: 'Commercial Progress',
     route: '/commercial-development',
-    tagline: 'Corridor Infrastructure & Development Progress',
+    tagline: 'Tracking Growth Across Acadiana',
     description:
-      'Chronological visual progress logs tracking commercial construction and regional development.',
+      'Ground and aerial photo updates following new builds, growing corridors, and commercial projects taking shape across the area.',
     accentHex: '#D97706',
   },
 ];
@@ -39,18 +39,13 @@ export const CATEGORY_MAP: Record<CategoryId, CategoryMeta> = {
   'commercial-development': CATEGORIES[2],
 };
 
-/**
- * Verified regional documentation records.
- * Populate with real, verified entries as field documentation is published.
- */
 export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
   {
     id: 'cd-lake-martin',
     slug: 'lake-martin',
     category: 'cultural-destinations',
     title: 'Lake Martin (Cypress Island Preserve)',
-    subtitle:
-      'Cypress-tupelo swamp, public wildlife refuge, and colonial waterbird rookery near Breaux Bridge',
+    subtitle: 'Cypress-lined waters, wildlife, and quiet swamp views just outside Breaux Bridge',
     parish: 'St. Martin Parish',
     municipality: 'Breaux Bridge',
     coordinates: '30.20° N, 91.90° W',
@@ -58,15 +53,15 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
     featured: true,
     motif: 'gardens',
     heroImage: '/media/lake-martin/hero.jpg',
-    heroImageAlt: 'Lake Martin cypress-tupelo swamp in Breaux Bridge, Louisiana',
+    heroImageAlt: 'Lake Martin cypress swamp near Breaux Bridge, Louisiana',
     summary:
-      'Located in St. Martin Parish between Breaux Bridge and Lafayette, Lake Martin spans roughly 765 to 800 acres within The Nature Conservancy’s 9,500-to-10,000-acre Cypress Island Preserve—one of the largest remaining contiguous tracts of bottomland hardwood forest and cypress-tupelo swamp in the Teche-Vermilion watershed.',
+      'Tucked between Breaux Bridge and Lafayette in St. Martin Parish, Lake Martin is one of the best places in Acadiana to slow down and take in classic South Louisiana swamp scenery. The lake covers roughly 765 to 800 acres inside The Nature Conservancy’s Cypress Island Preserve, which protects nearly 10,000 acres of woods and cypress-tupelo wetlands.',
     fieldNotes: [
-      'Historically known as Lake la Pointe, the basin was impounded with a ring levee and water-control structures in the early 1950s, creating approximately 200 acres of open water surrounded by permanently flooded cypress-tupelo swamp.',
-      'Designated an Important Bird Area by the National Audubon Society, Lake Martin hosts a major spring and summer colonial nesting rookery for Roseate Spoonbills, Great and Snowy Egrets, herons, White Ibis, and Anhingas.',
-      'The preserve supports a dense population of American alligators and offers public access for kayaking, canoeing, wildlife photography, fishing, and walking along the visitor center boardwalk and levee trails.',
+      'Originally known as Lake la Pointe, the lake was ringed with a levee in the early 1950s to hold steady water year-round—leaving about 200 acres of open water surrounded by towering, moss-draped cypress trees.',
+      'Every spring and summer, the rookery comes alive with thousands of nesting birds, including Roseate Spoonbills, Great and Snowy Egrets, herons, White Ibis, and Anhingas.',
+      'It is a favorite local spot for kayaking, fishing, walking the levee and boardwalk trails, and spotting American alligators right from the water’s edge.',
     ],
-    tags: ['Breaux Bridge', 'Cypress Island Preserve', 'Wildlife Rookery'],
+    tags: ['Breaux Bridge', 'Cypress Island Preserve', 'Wildlife & Nature'],
   },
 ];
 

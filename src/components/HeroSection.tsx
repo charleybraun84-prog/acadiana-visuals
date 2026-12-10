@@ -38,18 +38,18 @@ export function HeroSection() {
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#60A5FA]/40 bg-[#0052CC]/20 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#93C5FD]">
               <Compass className="h-3.5 w-3.5" />
-              South Louisiana Civic &amp; Visual Archive
+              Lafayette &amp; Surrounding Acadiana
             </div>
 
             <h1 className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-              Documenting Acadiana’s{' '}
+              Visual Stories of Acadiana’s{' '}
               <span className="text-[#60A5FA]">Landmarks, Culture &amp; Growth</span>
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              <strong>Acadiana Visuals</strong> is an independent regional media and civic
-              documentation platform preserving architectural heritage, living cultural spaces, and
-              chronological commercial construction milestones across the Acadiana corridor.
+              <strong>Acadiana Visuals</strong> captures the places that make South Louisiana home—from
+              quiet cypress swamps and local landmarks to the new commercial builds shaping our
+              growing corridors.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">

@@ -98,7 +98,7 @@ export function EntryDetailPage() {
                 <div className="rounded-xl border border-white/10 bg-white/5 p-3">
                   <p className="flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
                     <Calendar className="h-3.5 w-3.5 text-[#60A5FA]" />
-                    Last Logged
+                    Updated
                   </p>
                   <p className="mt-1 font-mono text-xs font-semibold">{entry.documentedDate}</p>
                 </div>
@@ -123,10 +123,10 @@ export function EntryDetailPage() {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-8">
             <div className="rounded-2xl border border-[#0B1320]/10 bg-white p-6 shadow-xs sm:p-8">
-              <h2 className="text-2xl font-bold text-[#0B1320]">Civic Dossier Summary</h2>
+              <h2 className="text-2xl font-bold text-[#0B1320]">About This Spot</h2>
               <p className="mt-3 text-base leading-relaxed text-[#475569]">{entry.summary}</p>
 
-              <h3 className="mt-8 text-lg font-bold text-[#0B1320]">Field Observation Notes</h3>
+              <h3 className="mt-8 text-lg font-bold text-[#0B1320]">What to Know</h3>
               <ul className="mt-3 space-y-3">
                 {entry.fieldNotes.map((note) => (
                   <li
