@@ -5,11 +5,12 @@
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-bayou-slate: #0F171A;
-  --color-bayou-deep: #172429;
-  --color-cypress-gold: #C88A2B;
-  --color-marsh-sage: #2E5A4C;
-  --color-limestone: #F6F4EF;
+  --color-drafting-white: #FFFFFF;
+  --color-arch-gray: #F1F5F9;
+  --color-deep-carbon: #0B1320;
+  --color-steel-gray: #475569;
+  --color-blueprint-blue: #0052CC;
+  --color-signal-amber: #D97706;
 }
 
 @layer base {

@@ -24,11 +24,11 @@ export function Layout({ children }: LayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F6F4EF] text-[#0F171A]">
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#0B1320]">
       <InstallPromptBanner />
       <OfflineBanner />
 
-      <header className="sticky top-0 z-40 border-b border-[#0F171A]/10 bg-[#F6F4EF]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#0B1320]/10 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
@@ -38,13 +38,13 @@ export function Layout({ children }: LayoutProps) {
             <img
               src="/favicon.svg"
               alt="Acadiana Visuals emblem"
-              className="h-9 w-9 rounded-xl border border-[#0F171A]/15 shadow-xs"
+              className="h-9 w-9 rounded-xl border border-[#0B1320]/15 shadow-xs"
             />
             <div>
-              <span className="font-editorial block text-base font-bold leading-none tracking-tight text-[#0F171A]">
+              <span className="font-editorial block text-base font-bold leading-none tracking-tight text-[#0B1320]">
                 Acadiana Visuals
               </span>
-              <span className="font-mono mt-0.5 block text-[10px] uppercase tracking-[0.14em] text-[#2E5A4C]">
+              <span className="font-mono mt-0.5 block text-[10px] uppercase tracking-[0.14em] text-[#0052CC]">
                 Civic Documentation PWA
               </span>
             </div>
@@ -60,13 +60,25 @@ export function Layout({ children }: LayoutProps) {
                 className={({ isActive }) =>
                   `inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition ${
                     isActive
-                      ? 'bg-[#0F171A] text-[#F6F4EF] shadow-xs'
-                      : 'text-slate-700 hover:bg-[#0F171A]/5 hover:text-[#0F171A]'
+                      ? 'bg-[#0052CC] text-white shadow-xs'
+                      : 'text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0B1320]'
                   }`
                 }
               >
-                <Icon className="h-4 w-4 text-[#C88A2B]" />
-                {label}
+                {({ isActive }) => (
+                  <>
+                    <Icon
+                      className={`h-4 w-4 ${
+                        isActive
+                          ? 'text-white'
+                          : to === '/commercial-development'
+                            ? 'text-[#D97706]'
+                            : 'text-[#0052CC]'
+                      }`}
+                    />
+                    {label}
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>
@@ -77,7 +89,7 @@ export function Layout({ children }: LayoutProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
-            className="inline-flex items-center justify-center rounded-xl border border-[#0F171A]/15 bg-white p-2 text-[#0F171A] md:hidden"
+            className="inline-flex items-center justify-center rounded-xl border border-[#0B1320]/15 bg-white p-2 text-[#0B1320] md:hidden"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -87,7 +99,7 @@ export function Layout({ children }: LayoutProps) {
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile"
-            className="border-t border-[#0F171A]/10 bg-[#F6F4EF] px-4 py-3 md:hidden"
+            className="border-t border-[#0B1320]/10 bg-[#F1F5F9] px-4 py-3 md:hidden"
           >
             <div className="flex flex-col gap-1.5">
               {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
@@ -99,13 +111,25 @@ export function Layout({ children }: LayoutProps) {
                   className={({ isActive }) =>
                     `inline-flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                       isActive
-                        ? 'bg-[#0F171A] text-[#F6F4EF]'
-                        : 'bg-white/70 text-[#0F171A] hover:bg-white'
+                        ? 'bg-[#0052CC] text-white'
+                        : 'bg-white text-[#0B1320] hover:bg-white/80'
                     }`
                   }
                 >
-                  <Icon className="h-4 w-4 text-[#C88A2B]" />
-                  {label}
+                  {({ isActive }) => (
+                    <>
+                      <Icon
+                        className={`h-4 w-4 ${
+                          isActive
+                            ? 'text-white'
+                            : to === '/commercial-development'
+                              ? 'text-[#D97706]'
+                              : 'text-[#0052CC]'
+                        }`}
+                      />
+                      {label}
+                    </>
+                  )}
                 </NavLink>
               ))}
             </div>
@@ -115,12 +139,12 @@ export function Layout({ children }: LayoutProps) {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-[#0F171A]/10 bg-[#0F171A] text-slate-300">
+      <footer className="border-t border-[#0B1320]/10 bg-[#0B1320] text-slate-300">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
           <div>
             <div className="flex items-center gap-2.5">
               <img src="/favicon.svg" alt="" className="h-8 w-8 rounded-lg" />
-              <span className="font-editorial text-lg font-bold text-[#F6F4EF]">
+              <span className="font-editorial text-lg font-bold text-white">
                 Acadiana Visuals
               </span>
             </div>
@@ -131,7 +155,7 @@ export function Layout({ children }: LayoutProps) {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[#C88A2B]">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[#60A5FA]">
               Documentation Categories
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
@@ -154,7 +178,7 @@ export function Layout({ children }: LayoutProps) {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[#C88A2B]">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[#60A5FA]">
               Standalone PWA
             </h3>
             <p className="mt-3 text-sm text-slate-400">

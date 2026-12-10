@@ -57,17 +57,17 @@ export function CategoryPage({ categoryId }: CategoryPageProps) {
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         {/* Filter Controls */}
-        <div className="flex flex-col gap-4 rounded-2xl border border-[#0F171A]/10 bg-white p-4 shadow-xs sm:p-5">
+        <div className="flex flex-col gap-4 rounded-2xl border border-[#0B1320]/10 bg-[#F1F5F9] p-4 shadow-xs sm:p-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <label className="relative flex-1">
               <span className="sr-only">Search {meta.title}</span>
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#475569]" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={`Filter ${meta.title.toLowerCase()} by name, city, or tag...`}
-                className="w-full rounded-xl border border-slate-200 bg-[#F6F4EF]/60 py-2.5 pl-10 pr-4 text-sm text-[#0F171A] placeholder:text-slate-400 focus:border-[#C88A2B] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-[#0B1320] placeholder:text-slate-400 focus:border-[#0052CC] focus:outline-none"
               />
             </label>
 
@@ -79,8 +79,8 @@ export function CategoryPage({ categoryId }: CategoryPageProps) {
                   onClick={() => setSelectedParish(parish)}
                   className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                     selectedParish === parish
-                      ? 'bg-[#0F171A] text-[#F6F4EF]'
-                      : 'bg-[#F6F4EF] text-slate-700 hover:bg-slate-200/80'
+                      ? 'bg-[#0052CC] text-white'
+                      : 'bg-white text-[#475569] hover:text-[#0B1320]'
                   }`}
                 >
                   {parish}
@@ -90,8 +90,8 @@ export function CategoryPage({ categoryId }: CategoryPageProps) {
           </div>
 
           {categoryId === 'commercial-development' && (
-            <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
-              <span className="font-mono mr-1 text-[11px] uppercase tracking-wider text-slate-500">
+            <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3">
+              <span className="font-mono mr-1 text-[11px] uppercase tracking-wider text-[#475569]">
                 Build Phase:
               </span>
               {PHASES.map((phase) => (
@@ -101,8 +101,8 @@ export function CategoryPage({ categoryId }: CategoryPageProps) {
                   onClick={() => setSelectedPhase(phase)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                     selectedPhase === phase
-                      ? 'bg-[#C88A2B] text-[#0F171A]'
-                      : 'bg-[#F6F4EF] text-slate-600 hover:bg-slate-200/80'
+                      ? 'bg-[#D97706] text-white'
+                      : 'bg-white text-[#475569] hover:text-[#0B1320]'
                   }`}
                 >
                   {phase}
@@ -120,11 +120,11 @@ export function CategoryPage({ categoryId }: CategoryPageProps) {
             ))}
           </div>
         ) : (
-          <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-white/70 p-12 text-center">
-            <p className="text-base font-semibold text-[#0F171A]">
+          <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-[#F1F5F9] p-12 text-center">
+            <p className="text-base font-semibold text-[#0B1320]">
               No matching documentation records
             </p>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-[#475569]">
               Try clearing your search query or switching parish/phase filters.
             </p>
             <button
@@ -134,7 +134,7 @@ export function CategoryPage({ categoryId }: CategoryPageProps) {
                 setSelectedParish('All');
                 setSelectedPhase('All');
               }}
-              className="mt-4 rounded-xl bg-[#0F171A] px-4 py-2 text-xs font-semibold text-[#F6F4EF]"
+              className="mt-4 rounded-xl bg-[#0052CC] px-4 py-2 text-xs font-semibold text-white"
             >
               Reset Filters
             </button>

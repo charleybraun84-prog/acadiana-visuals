@@ -57,7 +57,7 @@ export function InstallPromptBanner() {
   };
 
   return (
-    <div className="border-b border-[#C88A2B]/30 bg-[#0F171A] text-[#F6F4EF]">
+    <div className="border-b border-[#0052CC]/30 bg-[#0B1320] text-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3 text-xs sm:text-sm">
           <img
@@ -71,7 +71,7 @@ export function InstallPromptBanner() {
             </span>
           ) : (
             <span className="flex flex-wrap items-center gap-1.5">
-              Install on iOS: tap <Share className="inline h-3.5 w-3.5 text-[#C88A2B]" />{' '}
+              Install on iOS: tap <Share className="inline h-3.5 w-3.5 text-[#60A5FA]" />{' '}
               <strong>Share</strong> then <strong>Add to Home Screen</strong>.
             </span>
           )}
@@ -82,7 +82,7 @@ export function InstallPromptBanner() {
             <button
               type="button"
               onClick={handleInstall}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#C88A2B] px-3 py-1.5 text-xs font-semibold text-[#0F171A] transition hover:bg-[#dca03f]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0052CC] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0043A8]"
             >
               <Download className="h-3.5 w-3.5" />
               Install App

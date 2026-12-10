@@ -9,11 +9,11 @@ interface CategoryHeaderProps {
 
 export function CategoryHeader({ meta, totalCount }: CategoryHeaderProps) {
   return (
-    <section className="border-b border-[#0F171A]/10 bg-[#0F171A] text-[#F6F4EF]">
+    <section className="border-b border-[#0B1320]/10 bg-[#0B1320] text-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C88A2B] transition hover:text-[#e3ac54]"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#60A5FA] transition hover:text-[#93C5FD]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Archive Overview
@@ -21,7 +21,7 @@ export function CategoryHeader({ meta, totalCount }: CategoryHeaderProps) {
 
         <div className="mt-5 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C88A2B]">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#60A5FA]">
               {meta.tagline}
             </p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -37,7 +37,13 @@ export function CategoryHeader({ meta, totalCount }: CategoryHeaderProps) {
               <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
                 Documented Records
               </p>
-              <p className="text-2xl font-bold text-[#C88A2B]">{totalCount}</p>
+              <p
+                className={`text-2xl font-bold ${
+                  meta.id === 'commercial-development' ? 'text-[#F59E0B]' : 'text-[#60A5FA]'
+                }`}
+              >
+                {totalCount}
+              </p>
             </div>
           </div>
         </div>

@@ -12,25 +12,25 @@ const PALETTES: Record<
   { bgTop: string; bgBottom: string; accent: string; secondary: string; grid: string }
 > = {
   landmarks: {
-    bgTop: '#132126',
-    bgBottom: '#0B1316',
-    accent: '#C88A2B',
-    secondary: '#E7D8BE',
-    grid: '#243840',
+    bgTop: '#0B1320',
+    bgBottom: '#132038',
+    accent: '#3B82F6',
+    secondary: '#E2E8F0',
+    grid: '#1E3A5F',
   },
   'cultural-destinations': {
-    bgTop: '#132824',
-    bgBottom: '#0B1715',
-    accent: '#59A389',
-    secondary: '#E6EFEA',
-    grid: '#22413B',
+    bgTop: '#0F172A',
+    bgBottom: '#1E293B',
+    accent: '#60A5FA',
+    secondary: '#E2E8F0',
+    grid: '#334155',
   },
   'commercial-development': {
-    bgTop: '#1A1F24',
-    bgBottom: '#0F1317',
-    accent: '#E09132',
+    bgTop: '#0B1320',
+    bgBottom: '#172030',
+    accent: '#D97706',
     secondary: '#E2E8F0',
-    grid: '#2D3741',
+    grid: '#283548',
   },
 };
 
@@ -129,7 +129,7 @@ export function VisualCover({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#0F171A] ${className}`}
+      className={`relative overflow-hidden bg-[#0B1320] ${className}`}
       role="img"
       aria-label={`Architectural diagram for ${title}`}
     >
