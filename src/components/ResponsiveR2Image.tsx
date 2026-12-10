@@ -1,7 +1,7 @@
 import { X } from 'lucide-react';
 import { useEffect } from 'react';
 
-const DEFAULT_WIDTHS = [480, 960, 1600, 2400] as const;
+const DEFAULT_WIDTHS = [640, 1600] as const;
 
 interface ResponsiveR2ImageProps {
   src: string;
@@ -27,7 +27,7 @@ export function ResponsiveR2Image({
   alt,
   sizes,
   widths = DEFAULT_WIDTHS,
-  defaultWidth = 1600,
+  defaultWidth = 640,
   className = '',
   loading = 'lazy',
   onClick,

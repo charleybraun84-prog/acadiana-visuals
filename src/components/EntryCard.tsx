@@ -28,7 +28,8 @@ export function EntryCard({ entry }: EntryCardProps) {
             src={entry.heroImage}
             alt={entry.heroImageAlt ?? entry.title}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            defaultWidth={960}
+            widths={[640]}
+            defaultWidth={640}
             loading="lazy"
             className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
           />

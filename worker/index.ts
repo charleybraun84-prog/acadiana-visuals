@@ -21,7 +21,7 @@ interface Env {
   MEDIA: R2BucketLike;
 }
 
-const RESPONSIVE_WIDTHS = [480, 960, 1600, 2400] as const;
+const RESPONSIVE_WIDTHS = [640, 1600] as const;
 
 function snapWidth(rawWidth: string | null): number | null {
   if (!rawWidth) return null;
