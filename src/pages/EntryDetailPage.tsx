@@ -4,11 +4,14 @@ import {
   CheckCircle2,
   Clock,
   Compass,
+  Maximize2,
   MapPin,
   Tag,
 } from 'lucide-react';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EntryCard } from '../components/EntryCard';
+import { ImageLightbox, ResponsiveR2Image } from '../components/ResponsiveR2Image';
 import { VisualCover } from '../components/VisualCover';
 import { CATEGORY_MAP, getEntriesByCategory, getEntryBySlug } from '../data/catalog';
 import { NotFoundPage } from './NotFoundPage';
@@ -16,6 +19,7 @@ import { NotFoundPage } from './NotFoundPage';
 export function EntryDetailPage() {
   const { category, slug } = useParams<{ category: string; slug: string }>();
   const entry = getEntryBySlug(category, slug);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   if (!entry) {
     return <NotFoundPage />;
@@ -28,15 +32,38 @@ export function EntryDetailPage() {
 
   return (
     <div>
-      {/* Full-Width Hero Image */}
+      {/* Full-Width Uncropped Hero Image (click for full-resolution lightbox) */}
       {entry.heroImage && (
-        <div className="w-full bg-[#0B1320]">
-          <img
-            src={entry.heroImage}
-            alt={entry.heroImageAlt ?? entry.title}
-            className="h-[52vh] min-h-[320px] max-h-[640px] w-full object-cover"
-          />
+        <div className="relative w-full bg-[#0B1320]">
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            aria-label={`View full-resolution photo of ${entry.title}`}
+            className="group relative block w-full cursor-zoom-in focus:outline-none"
+          >
+            <ResponsiveR2Image
+              src={entry.heroImage}
+              alt={entry.heroImageAlt ?? entry.title}
+              sizes="100vw"
+              defaultWidth={1600}
+              loading="eager"
+              className="mx-auto block h-auto max-h-[85vh] w-full object-contain"
+            />
+            <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-lg bg-[#0B1320]/80 px-3 py-1.5 text-xs font-medium text-white opacity-90 backdrop-blur-xs transition group-hover:bg-[#0052CC]">
+              <Maximize2 className="h-3.5 w-3.5" />
+              View Full Resolution
+            </span>
+          </button>
         </div>
+      )}
+
+      {lightboxOpen && entry.heroImage && (
+        <ImageLightbox
+          src={entry.heroImage}
+          alt={entry.heroImageAlt ?? entry.title}
+          caption={`${entry.title} — ${entry.municipality}, ${entry.parish}`}
+          onClose={() => setLightboxOpen(false)}
+        />
       )}
 
       <section className="bg-[#0B1320] text-white">

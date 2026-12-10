@@ -2,6 +2,7 @@ import { ArrowUpRight, Calendar, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CATEGORY_MAP } from '../data/catalog';
 import type { ArchiveEntry } from '../types/archive';
+import { ResponsiveR2Image } from './ResponsiveR2Image';
 import { VisualCover } from './VisualCover';
 
 interface EntryCardProps {
@@ -23,9 +24,11 @@ export function EntryCard({ entry }: EntryCardProps) {
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#0B1320]/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-[#0052CC]/50 hover:shadow-md">
       <Link to={detailPath} className="relative block aspect-[16/9] overflow-hidden bg-[#0B1320]">
         {entry.heroImage ? (
-          <img
+          <ResponsiveR2Image
             src={entry.heroImage}
             alt={entry.heroImageAlt ?? entry.title}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            defaultWidth={960}
             loading="lazy"
             className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
           />
