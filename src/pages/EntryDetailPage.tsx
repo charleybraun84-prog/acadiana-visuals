@@ -19,7 +19,11 @@ import { NotFoundPage } from './NotFoundPage';
 export function EntryDetailPage() {
   const { category, slug } = useParams<{ category: string; slug: string }>();
   const entry = getEntryBySlug(category, slug);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState<{
+    src: string;
+    alt: string;
+    caption?: string;
+  } | null>(null);
 
   if (!entry) {
     return <NotFoundPage />;
@@ -37,7 +41,13 @@ export function EntryDetailPage() {
         <div className="relative w-full bg-[#0B1320]">
           <button
             type="button"
-            onClick={() => setLightboxOpen(true)}
+            onClick={() =>
+              setLightboxImage({
+                src: entry.heroImage!,
+                alt: entry.heroImageAlt ?? entry.title,
+                caption: `${entry.title} — ${entry.municipality}, ${entry.parish}`,
+              })
+            }
             aria-label={`View full-resolution photo of ${entry.title}`}
             className="group relative block w-full cursor-zoom-in focus:outline-none"
           >
@@ -57,12 +67,12 @@ export function EntryDetailPage() {
         </div>
       )}
 
-      {lightboxOpen && entry.heroImage && (
+      {lightboxImage && (
         <ImageLightbox
-          src={entry.heroImage}
-          alt={entry.heroImageAlt ?? entry.title}
-          caption={`${entry.title} — ${entry.municipality}, ${entry.parish}`}
-          onClose={() => setLightboxOpen(false)}
+          src={lightboxImage.src}
+          alt={lightboxImage.alt}
+          caption={lightboxImage.caption}
+          onClose={() => setLightboxImage(null)}
         />
       )}
 
@@ -166,6 +176,48 @@ export function EntryDetailPage() {
                 ))}
               </ul>
             </div>
+
+            {entry.gallery && entry.gallery.length > 0 && (
+              <div className="rounded-2xl border border-[#0B1320]/10 bg-white p-6 shadow-xs sm:p-8">
+                <h2 className="text-2xl font-bold text-[#0B1320]">Photo Gallery</h2>
+                <p className="mt-1 text-sm text-[#475569]">
+                  Select any photo to view it in full resolution.
+                </p>
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  {entry.gallery.map((photo) => (
+                    <figure
+                      key={photo.src}
+                      className="group overflow-hidden rounded-xl border border-[#0B1320]/10 bg-[#F1F5F9]"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setLightboxImage(photo)}
+                        className="relative block w-full cursor-zoom-in overflow-hidden bg-[#0B1320] focus:outline-none"
+                      >
+                        <ResponsiveR2Image
+                          src={photo.src}
+                          alt={photo.alt}
+                          sizes="(max-width: 640px) 100vw, 50vw"
+                          widths={[640]}
+                          defaultWidth={640}
+                          loading="lazy"
+                          className="h-auto w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                        />
+                        <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-[#0B1320]/80 px-2.5 py-1 text-[11px] font-medium text-white opacity-90 transition group-hover:bg-[#0052CC]">
+                          <Maximize2 className="h-3 w-3" />
+                          Full Res
+                        </span>
+                      </button>
+                      {photo.caption && (
+                        <figcaption className="px-3.5 py-2.5 text-xs text-[#475569]">
+                          {photo.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {entry.milestones && entry.milestones.length > 0 && (
               <div className="rounded-2xl border border-[#0B1320]/10 bg-white p-6 shadow-xs sm:p-8">

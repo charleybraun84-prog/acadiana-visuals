@@ -54,6 +54,13 @@ export const ARCHIVE_ENTRIES: ArchiveEntry[] = [
     motif: 'gardens',
     heroImage: '/media/lake-martin/hero.jpg',
     heroImageAlt: 'Lake Martin cypress swamp near Breaux Bridge, Louisiana',
+    gallery: [
+      {
+        src: '/media/lake-martin/gallery-01.jpg',
+        alt: 'Lake Martin cypress trees and water near Breaux Bridge, Louisiana',
+        caption: 'Perspective 01: Lake Martin, Breaux Bridge',
+      },
+    ],
     summary:
       'Tucked between Breaux Bridge and Lafayette in St. Martin Parish, Lake Martin is one of the best places in Acadiana to slow down and take in classic South Louisiana swamp scenery. The lake covers roughly 765 to 800 acres inside The Nature Conservancy’s Cypress Island Preserve, which protects nearly 10,000 acres of woods and cypress-tupelo wetlands.',
     fieldNotes: [

@@ -42,6 +42,12 @@ export type CoverMotif =
   | 'medical'
   | 'corridor';
 
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface ArchiveEntry {
   id: string;
   slug: string;
@@ -59,6 +65,7 @@ export interface ArchiveEntry {
   motif: CoverMotif;
   heroImage?: string;
   heroImageAlt?: string;
+  gallery?: GalleryImage[];
   yearEstablished?: string;
   // Commercial construction & development progress fields
   corridor?: string;
