@@ -115,7 +115,7 @@ export function HeroSection() {
               <div className="mt-5 flex items-center justify-between rounded-2xl border border-[#0052CC]/40 bg-[#0052CC]/15 px-4 py-3 text-xs text-slate-100">
                 <span className="inline-flex items-center gap-2">
                   <Building2 className="h-4 w-4 text-[#60A5FA]" />
-                  Baseline coordinates &amp; milestone logs cached locally
+                  Archive structure ready for verified regional entries
                 </span>
                 <Link
                   to="/cultural-destinations"

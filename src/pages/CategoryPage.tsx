@@ -113,7 +113,16 @@ export function CategoryPage({ categoryId }: CategoryPageProps) {
         </div>
 
         {/* Entries Grid */}
-        {filteredEntries.length > 0 ? (
+        {entries.length === 0 ? (
+          <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-[#F1F5F9] p-12 text-center">
+            <p className="text-base font-semibold text-[#0B1320]">
+              No documented records in {meta.title} yet
+            </p>
+            <p className="mt-1 text-sm text-[#475569]">
+              Verified entries will appear here once added to the archive catalog.
+            </p>
+          </div>
+        ) : filteredEntries.length > 0 ? (
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredEntries.map((entry) => (
               <EntryCard key={entry.id} entry={entry} />

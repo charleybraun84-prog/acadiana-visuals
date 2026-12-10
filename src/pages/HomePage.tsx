@@ -106,9 +106,18 @@ export function HomePage() {
           </div>
 
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {featuredEntries.map((entry) => (
-              <EntryCard key={entry.id} entry={entry} />
-            ))}
+            {featuredEntries.length > 0 ? (
+              featuredEntries.map((entry) => <EntryCard key={entry.id} entry={entry} />)
+            ) : (
+              <div className="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+                <p className="text-base font-semibold text-[#0B1320]">
+                  No featured dispatches published yet
+                </p>
+                <p className="mt-1 text-sm text-[#475569]">
+                  Verified field records will appear here once added to the archive catalog.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -134,52 +143,63 @@ export function HomePage() {
         </div>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-3">
-          {commercialEntries.map((project) => (
-            <Link
-              key={project.id}
-              to={`/${project.category}/${project.slug}`}
-              className="flex flex-col justify-between rounded-2xl border border-[#0B1320]/10 bg-white p-6 shadow-xs transition hover:border-[#0052CC]"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="inline-flex items-center gap-1 font-mono text-[#475569]">
-                    <MapPinned className="h-3.5 w-3.5 text-[#D97706]" />
-                    {project.corridor}
-                  </span>
-                  <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 font-semibold text-[#0B1320]">
-                    {project.phase}
-                  </span>
+          {commercialEntries.length > 0 ? (
+            commercialEntries.map((project) => (
+              <Link
+                key={project.id}
+                to={`/${project.category}/${project.slug}`}
+                className="flex flex-col justify-between rounded-2xl border border-[#0B1320]/10 bg-white p-6 shadow-xs transition hover:border-[#0052CC]"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="inline-flex items-center gap-1 font-mono text-[#475569]">
+                      <MapPinned className="h-3.5 w-3.5 text-[#D97706]" />
+                      {project.corridor}
+                    </span>
+                    <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 font-semibold text-[#0B1320]">
+                      {project.phase}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-3 text-lg font-bold text-[#0B1320]">{project.title}</h3>
+                  <p className="mt-1.5 text-sm text-[#475569]">{project.subtitle}</p>
                 </div>
 
-                <h3 className="mt-3 text-lg font-bold text-[#0B1320]">{project.title}</h3>
-                <p className="mt-1.5 text-sm text-[#475569]">{project.subtitle}</p>
-              </div>
-
-              <div className="mt-5">
-                <div className="mb-1.5 flex items-center justify-between text-xs font-semibold">
-                  <span className="text-[#475569]">Completion Progress</span>
-                  <span
-                    className={`font-mono ${
-                      project.progressPercent === 100 ? 'text-[#0052CC]' : 'text-[#D97706]'
-                    }`}
-                  >
-                    {project.progressPercent}%
-                  </span>
+                <div className="mt-5">
+                  <div className="mb-1.5 flex items-center justify-between text-xs font-semibold">
+                    <span className="text-[#475569]">Completion Progress</span>
+                    <span
+                      className={`font-mono ${
+                        project.progressPercent === 100 ? 'text-[#0052CC]' : 'text-[#D97706]'
+                      }`}
+                    >
+                      {project.progressPercent}%
+                    </span>
+                  </div>
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#0B1320]/10">
+                    <div
+                      className={`h-full rounded-full ${
+                        project.progressPercent === 100 ? 'bg-[#0052CC]' : 'bg-[#D97706]'
+                      }`}
+                      style={{ width: `${project.progressPercent ?? 0}%` }}
+                    />
+                  </div>
+                  <p className="mt-2 font-mono text-[11px] text-[#475569]">
+                    Est. Delivery: {project.estimatedCompletion}
+                  </p>
                 </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#0B1320]/10">
-                  <div
-                    className={`h-full rounded-full ${
-                      project.progressPercent === 100 ? 'bg-[#0052CC]' : 'bg-[#D97706]'
-                    }`}
-                    style={{ width: `${project.progressPercent ?? 0}%` }}
-                  />
-                </div>
-                <p className="mt-2 font-mono text-[11px] text-[#475569]">
-                  Est. Delivery: {project.estimatedCompletion}
-                </p>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            ))
+          ) : (
+            <div className="col-span-full rounded-2xl border border-dashed border-slate-300 bg-[#F1F5F9] p-10 text-center">
+              <p className="text-base font-semibold text-[#0B1320]">
+                No commercial development projects logged yet
+              </p>
+              <p className="mt-1 text-sm text-[#475569]">
+                Verified construction progress trackers will appear here once added.
+              </p>
+            </div>
+          )}
         </div>
       </section>
     </div>
