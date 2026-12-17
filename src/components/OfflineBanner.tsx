@@ -1,4 +1,3 @@
-import { WifiOff } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 export function OfflineBanner() {
@@ -24,13 +23,10 @@ export function OfflineBanner() {
   return (
     <div
       role="status"
-      className="border-b border-[#D97706]/35 bg-[#0B1320] px-4 py-2 text-xs text-white"
+      className="border-b border-slate-200 bg-[#F1F5F9] px-4 py-2 text-xs text-[#0B1320]"
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-center gap-2">
-        <WifiOff className="h-3.5 w-3.5 text-[#D97706]" />
-        <span>
-          <strong>Offline Mode:</strong> Viewing cached Acadiana Visuals archive data.
-        </span>
+      <div className="mx-auto max-w-6xl">
+        <strong className="font-semibold">Offline:</strong> Showing saved pages from your device.
       </div>
     </div>
   );

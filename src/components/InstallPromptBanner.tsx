@@ -1,4 +1,3 @@
-import { Download, Share, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -57,44 +56,39 @@ export function InstallPromptBanner() {
   };
 
   return (
-    <div className="border-b border-[#0052CC]/30 bg-[#0B1320] text-white">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3 text-xs sm:text-sm">
-          <img
-            src="/icons/icon-192x192.png"
-            alt=""
-            className="h-7 w-7 rounded-lg border border-white/15"
-          />
+    <div className="border-b border-slate-200 bg-[#F1F5F9] text-[#475569]">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2 text-xs sm:px-6 lg:px-8">
+        <div>
           {deferredPrompt ? (
             <span>
-              Install <strong>Acadiana Visuals</strong> for instant offline field access and standalone viewing.
+              Add <strong className="font-medium text-[#0B1320]">Acadiana Visuals</strong> to your
+              home screen for offline reading.
             </span>
           ) : (
-            <span className="flex flex-wrap items-center gap-1.5">
-              Install on iOS: tap <Share className="inline h-3.5 w-3.5 text-[#60A5FA]" />{' '}
-              <strong>Share</strong> then <strong>Add to Home Screen</strong>.
+            <span>
+              To save as an app on iOS, tap <strong className="text-[#0B1320]">Share</strong>, then{' '}
+              <strong className="text-[#0B1320]">Add to Home Screen</strong>.
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-4">
           {deferredPrompt && (
             <button
               type="button"
               onClick={handleInstall}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0052CC] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0043A8]"
+              className="font-semibold text-[#0052CC] hover:underline"
             >
-              <Download className="h-3.5 w-3.5" />
-              Install App
+              Install
             </button>
           )}
           <button
             type="button"
             onClick={() => setDismissed(true)}
             aria-label="Dismiss install prompt"
-            className="rounded-lg p-1 text-slate-400 transition hover:bg-white/10 hover:text-white"
+            className="text-[#475569] hover:text-[#0B1320]"
           >
-            <X className="h-4 w-4" />
+            Dismiss
           </button>
         </div>
       </div>
