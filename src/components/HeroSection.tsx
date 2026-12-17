@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ARCHIVE_ENTRIES } from '../data/catalog';
 import { ResponsiveR2Image } from './ResponsiveR2Image';
@@ -6,15 +7,20 @@ export function HeroSection() {
   const leadFeature = ARCHIVE_ENTRIES.find((entry) => entry.heroImage);
 
   return (
-    <section className="bg-white">
-      <div className="mx-auto max-w-6xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8">
-        <div className="max-w-3xl">
-          <h1 className="text-3xl font-bold leading-[1.12] tracking-tight text-[#0B1320] sm:text-5xl">
-            Visual stories from Lafayette, Breaux Bridge, and across Acadiana.
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg">
-            Photography and field notes covering South Louisiana’s landmarks, swamps, cultural
-            spots, and commercial growth.
+    <section className="bg-[#0F172A] text-white">
+      <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-3xl">
+            <span className="inline-block rounded-full bg-[#1D4ED8] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+              Acadiana, Louisiana
+            </span>
+            <h1 className="font-display mt-4 text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-6xl">
+              Visual stories from across Acadiana.
+            </h1>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-slate-300 sm:text-base">
+            Photography and field notes from Lafayette, Breaux Bridge, and the surrounding
+            parishes.
           </p>
         </div>
 
@@ -22,7 +28,7 @@ export function HeroSection() {
           <figure className="mt-10">
             <Link
               to={`/${leadFeature.category}/${leadFeature.slug}`}
-              className="block overflow-hidden bg-[#F1F5F9]"
+              className="block overflow-hidden rounded-xl bg-slate-900 shadow-2xl"
             >
               <ResponsiveR2Image
                 src={leadFeature.heroImage}
@@ -31,34 +37,42 @@ export function HeroSection() {
                 widths={[640, 1600]}
                 defaultWidth={1600}
                 loading="eager"
-                className="h-auto w-full object-cover"
+                className="mx-auto block h-auto max-h-[75vh] w-full object-contain"
               />
             </Link>
 
-            <figcaption className="mt-4 grid gap-4 border-b border-slate-200 pb-8 md:grid-cols-12 md:items-baseline">
-              <div className="md:col-span-8">
-                <p className="text-xs font-medium text-[#475569]">
-                  {leadFeature.municipality}, {leadFeature.parish} · {leadFeature.documentedDate}
-                </p>
-                <h2 className="mt-1 text-2xl font-bold text-[#0B1320]">
+            <figcaption className="mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-center">
+              <div className="max-w-2xl">
+                <div className="flex flex-wrap items-center gap-3 text-xs">
+                  <span className="rounded-full bg-sky-500/20 px-2.5 py-0.5 font-semibold text-sky-300">
+                    Cover Story
+                  </span>
+                  <span className="text-slate-300">
+                    {leadFeature.municipality}, {leadFeature.parish}
+                  </span>
+                  <span className="font-mono text-slate-400">{leadFeature.documentedDate}</span>
+                </div>
+
+                <h2 className="font-display mt-2.5 text-2xl font-bold text-white sm:text-3xl">
                   <Link
                     to={`/${leadFeature.category}/${leadFeature.slug}`}
-                    className="hover:text-[#0052CC]"
+                    className="transition hover:text-sky-300"
                   >
                     {leadFeature.title}
                   </Link>
                 </h2>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#475569]">
+                <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
                   {leadFeature.summary}
                 </p>
               </div>
 
-              <div className="md:col-span-4 md:text-right">
+              <div className="shrink-0">
                 <Link
                   to={`/${leadFeature.category}/${leadFeature.slug}`}
-                  className="text-sm font-semibold text-[#0052CC] underline underline-offset-4 hover:text-[#0043A8]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#1D4ED8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2563EB]"
                 >
-                  Read the Lake Martin story →
+                  Read feature story
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </figcaption>

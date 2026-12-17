@@ -1,28 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Fraunces", Georgia, serif;
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-drafting-white: #FFFFFF;
-  --color-arch-gray: #F1F5F9;
-  --color-deep-carbon: #0B1320;
-  --color-steel-gray: #475569;
-  --color-blueprint-blue: #0052CC;
-  --color-signal-amber: #D97706;
+  --color-magazine-ink: #0F172A;
+  --color-magazine-blue: #1D4ED8;
+  --color-magazine-teal: #0F766E;
+  --color-magazine-amber: #D97706;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    background-color: #FAFAF9;
+    color: #0F172A;
     scroll-behavior: smooth;
   }
 
   h1,
   h2,
   h3,
+  .font-display,
   .font-editorial {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
   }
 }
